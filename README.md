@@ -35,6 +35,7 @@ kalır — süs animasyonu yoktur.
 - Commit: HEAD değişir **ve** reflog'un son kaydı `commit…` ise (checkout/pull/reset ışık yakmaz). Push: `origin/<dal>` ilerler
   **ve** yeni uç yerel HEAD'in atasıdır (fetch ile gelen başkasının commit'i push sayılmaz).
 - `gh` yoksa ya da girişsizse **Haber alma** karanlık kalır ve ekran bunu yazar (`/durum.json` → `gh`).
+- **Kırmızı ışık**: `kopru_rapor` `SIR_VAR: evet` derse dağıtım katı kırmızı yanar (olay `seviye: "hata"`); normal köprü raporunda yeşildir.
 - `GADSEMA_OLAY=<dosya>`: olay dosyasını değiştirir (testler gerçek dosyayı kirletmesin diye).
 
 ## Güvenlik ilkeleri

@@ -41,6 +41,11 @@
   .led{width:14px;height:14px;background:#3a3352;box-shadow:inset 0 0 0 2px #0008;flex:none}
   .kat.aktif .led{background:var(--green);box-shadow:0 0 0 2px #000,0 0 10px var(--green);animation:yan 1s steps(2,end) infinite}
   @keyframes yan{50%{box-shadow:0 0 0 2px #000,0 0 3px var(--green)}}
+  /* hata: köprü SIR_VAR: evet dediyse dağıtım katı kırmızı yanar */
+  .kat.aktif.hata .led{background:var(--red);box-shadow:0 0 0 2px #000,0 0 12px var(--red);animation:yanHata 1s steps(2,end) infinite}
+  .kat.aktif.hata .sahne{border-color:var(--red);box-shadow:0 0 0 2px #000,0 0 18px color-mix(in srgb,var(--red) 50%,transparent)}
+  .kat.aktif.hata .tabela b,.kat.aktif.hata .durum{color:var(--red)}
+  @keyframes yanHata{50%{box-shadow:0 0 0 2px #000,0 0 3px var(--red)}}
   .durum{font-size:11.5px;color:var(--dim);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
   .kat.aktif .durum{color:var(--txt)}
 
@@ -268,6 +273,7 @@ function yaz(d) {
     if (!!durumlar[k] !== !!s.aktif) kirli[k] = true;
     durumlar[k] = !!s.aktif;
     el.classList.toggle("aktif", !!s.aktif);
+    el.classList.toggle("hata", !!s.hata);
     let metin = s.aktif ? "çalışıyor · " + (s.ne || "") : s.son ? "son " + saat(s.son) + " · " + (s.ne || "") : "bekliyor";
     if (k === "haber" && !s.aktif && !s.son && d.gh && d.gh !== "hazır") {
       metin = d.gh === "bekleniyor" ? "gh denetleniyor" : "gh " + d.gh + " — bildirim izlenmiyor";

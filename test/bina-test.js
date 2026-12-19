@@ -148,6 +148,21 @@ t("B11 haber katı: gh yoksa bunu söyler, ışık yakmaz", async () => {
   dogru(/gh girişsiz/.test(w.el["kat-haber"]._durum.textContent)); dogru(!w.el["kat-haber"].classes.has("aktif"));
 });
 
+t("B12 hata: köprü SIR_VAR derse dağıtım katı hata bayrağı ve kırmızı sınıfı alır", () => {
+  temizle(); const t0 = Date.now();
+  yaz({ t: yerelISO(t0), kat: "dagitim", ne: "köprü: SIR_VAR evet · x", etki: ["dagitim"], seviye: "hata" });
+  S.olayDosyasiOku();
+  const d = S.durum(t0 + 1500);
+  dogru(d.katlar.dagitim.hata === true, "hata bayrağı yok");
+  const w = dom(() => ({ katlar: {}, olaylar: [] }));
+  w.yaz(d); dogru(w.el["kat-dagitim"].classes.has("hata"), "kırmızı sınıf yok");
+  temizle(); yaz({ t: yerelISO(t0), kat: "dagitim", ne: "köprü raporu · x", etki: ["dagitim"] });
+  S.olayDosyasiOku();
+  esit(S.durum(t0 + 1500).katlar.dagitim.hata, false, "normal köprüde hata bayrağı");
+  const w2 = dom(() => ({ katlar: {}, olaylar: [] }));
+  w2.yaz(S.durum(t0 + 1500)); dogru(!w2.el["kat-dagitim"].classes.has("hata"), "kırmızı sınıf sönmeli");
+});
+
 if (process.env.BINA_DUMP) t("B12 (görsel) kareleri .ppm olarak yaz", () => {
   const w = dom(() => ({ katlar: {}, olaylar: [] })); fs.mkdirSync(process.env.BINA_DUMP, { recursive: true });
   for (const k of tum) for (const [ad, ak, T] of [["bekle", false, 0], ["aktif1", true, 700], ["aktif2", true, 1500], ["aktif3", true, 2300]]) {

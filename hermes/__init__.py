@@ -72,16 +72,20 @@ def _olay_dosyasi() -> Path:
     return Path(ozel).expanduser() if ozel else Path.home() / ".gad-sema" / "olaylar.jsonl"
 
 
-def _olay(kat: str, ne: str, etki: list[str] | None = None) -> None:
-    """Bina ekranı için olay yaz: ~/.gad-sema/olaylar.jsonl (sunucu okur)."""
+def _olay(kat: str, ne: str, etki: list[str] | None = None, seviye: str | None = None) -> None:
+    """Bina ekranı için olay yaz: ~/.gad-sema/olaylar.jsonl (sunucu okur).
+    seviye='hata' → o kat kırmızı yanar (ör. köprü SIR_VAR: evet)."""
     try:
         import datetime
         dosya = _olay_dosyasi()
         dosya.parent.mkdir(parents=True, exist_ok=True)
-        satir = json.dumps({
+        kayit = {
             "t": datetime.datetime.now().isoformat(timespec="seconds"),
             "kat": kat, "ne": ne[:160], "etki": etki or [kat],
-        }, ensure_ascii=False)
+        }
+        if seviye:
+            kayit["seviye"] = seviye
+        satir = json.dumps(kayit, ensure_ascii=False)
         with open(dosya, "a", encoding="utf-8") as f:
             f.write(satir + "\n")
     except Exception:  # olay yazımı aleti düşürmesin
@@ -114,7 +118,16 @@ def kopru_rapor(klasor: str = ".", json_cikti: bool = False) -> str:
     if json_cikti:
         argv.append("--json")
     ham = _calistir(argv)
-    _olay("dagitim", f"köprü raporu · {hedef.name}", ["dagitim"])
+    # Sır bulduysa dağıtım katı kırmızı yansın (SIR_VAR: evet / json'da "sir": true)
+    sir = False
+    try:
+        sir = bool(json.loads(ham).get("sir")) if json_cikti else ("SIR_VAR: evet" in ham)
+    except Exception:
+        sir = "SIR_VAR: evet" in ham
+    if sir:
+        _olay("dagitim", f"köprü: SIR_VAR evet · {hedef.name}", ["dagitim"], "hata")
+    else:
+        _olay("dagitim", f"köprü raporu · {hedef.name}", ["dagitim"])
     return ham
 
 

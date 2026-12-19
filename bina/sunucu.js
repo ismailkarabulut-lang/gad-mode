@@ -33,8 +33,8 @@ let repo = path.resolve(__dirname, "..");   // varsayılan: bu depo
 const olaylar = [];                          // {t, kat, ne, etki[]}
 let dosyaOfset = -1;                         // -1: henüz hiç okunmadı
 
-function olayEkle(kat, ne, etki) {
-  olaylar.push({ t: Date.now(), kat, ne: String(ne).slice(0, 160), etki: etki || [kat] });
+function olayEkle(kat, ne, etki, seviye) {
+  olaylar.push({ t: Date.now(), kat, ne: String(ne).slice(0, 160), etki: etki || [kat], seviye: seviye || null });
   if (olaylar.length > 60) olaylar.splice(0, olaylar.length - 60);
 }
 
@@ -66,7 +66,8 @@ function olayDosyasiOku() {
         const t = e.t ? new Date(e.t).getTime() : Date.now();
         if (!Number.isFinite(t)) continue;
         const etki = Array.isArray(e.etki) ? e.etki.filter((k) => KAT_ADI[k]) : [e.kat];
-        olaylar.push({ t, kat: e.kat, ne: String(e.ne || "").slice(0, 160), etki: etki.length ? etki : [e.kat] });
+        olaylar.push({ t, kat: e.kat, ne: String(e.ne || "").slice(0, 160), etki: etki.length ? etki : [e.kat],
+          seviye: e.seviye === "hata" ? "hata" : null });
       } catch (_) { /* bozuk satır atlanır */ }
     }
     olaylar.sort((a, b) => a.t - b.t);
@@ -131,16 +132,16 @@ function durum(simdi) {
   simdi = simdi || Date.now();
   const katlar = {};
   for (const k of Object.keys(KAT_ADI)) {
-    let aktif = false, son = null, sayi = 0;
+    let aktif = false, son = null, sayi = 0, hata = false;
     for (const e of olaylar) {
       if (!(e.etki.includes(k) || e.kat === k)) continue;
       sayi++;
       const gecikme = e.kat === k ? 0 : (SIRA_GECIKME[k] || 0);
       const bas = e.t + gecikme;
-      if (simdi >= bas && simdi < bas + PENCERE_MS[k]) aktif = true;
+      if (simdi >= bas && simdi < bas + PENCERE_MS[k]) { aktif = true; hata = e.seviye === "hata"; }
       if (bas <= simdi && (!son || bas >= son.bas)) son = { bas, ne: e.ne };
     }
-    katlar[k] = { ad: KAT_ADI[k], aktif, son: son ? iso(son.bas) : null, ne: son ? son.ne : null, sayi };
+    katlar[k] = { ad: KAT_ADI[k], aktif, hata: aktif && hata, son: son ? iso(son.bas) : null, ne: son ? son.ne : null, sayi };
   }
   return { katlar, olaylar: olaylar.slice(-20), repo, gh: ghDurum, simdi: iso(simdi) };
 }
