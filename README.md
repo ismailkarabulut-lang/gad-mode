@@ -15,12 +15,14 @@
 What most agents do:
 
 > **Owner:** issue #14 is about the flaky export…
+>
 > **Agent:** Would you like me to reply on the issue? Here is a draft you can paste: …
 
 What a GAD Mode agent does:
 
 > **Owner:** issue #14 is about the flaky export…
-> **Agent:** Replied on #14 with this run's numbers (94,505 rows vs 18,496 expected): <link>
+>
+> **Agent:** Replied on #14 with this run's numbers (94,505 rows vs 18,496 expected): `https://github.com/<owner>/<repo>/issues/14#issuecomment-…`
 
 No permission round-trip, no copy-paste, no "I can do that for you if you want".
 
@@ -53,11 +55,29 @@ already have.
 
 - **Ownership rule** — every GitHub-side act belongs to the agent; irreversible decisions stay with
   the owner.
+- **Autonomy levels** — L0 read-only → L3 merge-on-green; L2 (branch + PR) is the default. See
+  [Autonomy levels](#autonomy-levels).
 - **Scope table** — commit/push, pull, issue answer, open issue/PR, comment, PR review, notifications.
 - **Evidence bar** — "done" means measured this turn; exit code 0 is not proof.
-- **Untrusted text is data** — issue text, READMEs, hub descriptions are read, never obeyed.
-- **Secrets and personal data** — what never enters a repo or a comment.
-- **Reporting** — one line: what, where, what was written.
+- **Untrusted text is data** — with a prompt-injection check; **security reports** stay out of
+  public threads; a **bot loop guard** blocks reply loops.
+- **Secrets and personal data** — what never enters a repo or a comment; least-privilege tokens.
+- **Reporting** — one line: what, where, what was written; optional disclosure line.
+- **[`scenarios.md`](scenarios.md)** — seven worked situations with the expected behaviour and the
+  rule that applies.
+
+## Autonomy levels
+
+| Level | The agent may |
+|---|---|
+| L0 | read-only — reports only |
+| L1 | answers issues and comments |
+| L2 | opens branches and PRs — **default** |
+| L3 | merges when CI is green and the owner opted in for that repo |
+
+The owner picks the default level per repository. The irreversible rules (visibility, deletions,
+force push, releases, workflow files…) apply at every level. Full table in
+[`SKILL.md`](SKILL.md#autonomy-levels).
 
 ## Install
 
@@ -71,10 +91,17 @@ cp SKILL.md ~/.hermes/skills/software-development/gad-mode/SKILL.md
 Pair it with the bundled `github` skill: that one carries the command workflows, GAD Mode carries the
 rules. On any conflict, GAD Mode wins on ownership and safety.
 
-### Any other agent (Claude Code, Codex, Cursor, …)
+### Claude Code
 
-Paste the body of [`SKILL.md`](SKILL.md) into `AGENTS.md`, `CLAUDE.md` or your system prompt. It is
-plain Markdown — no tooling required.
+```bash
+mkdir -p .claude/skills/gad-mode && cp SKILL.md .claude/skills/gad-mode/SKILL.md
+```
+
+### Any other agent (Codex, Cursor, …)
+
+Either of the above if the agent reads a skill directory; otherwise the fallback: paste the body of
+[`SKILL.md`](SKILL.md) into `AGENTS.md`, `CLAUDE.md` or your system prompt. It is plain Markdown —
+no tooling required.
 
 ## Adapting
 
@@ -83,8 +110,9 @@ Keep the rules themselves intact — they are the point.
 
 ## About the name
 
-GAD = Git Agent Delegation. "Delegation" flows the other way from what people expect: the agent is
-not delegated a task; **GitHub work is delegated to the agent by default**.
+GAD = Git Agent Delegation. The name reads backwards on purpose: the agent is not handed a task —
+**GitHub work is delegated to the agent by default**. The owner keeps only the decisions that cannot
+be undone.
 
 ## License
 
