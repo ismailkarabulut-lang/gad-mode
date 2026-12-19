@@ -1,6 +1,6 @@
 ---
 name: gad-mode
-description: "Use when GitHub work: issue/PR/review/comment/commit/push"
+description: "Use when GitHub work appears — issue, PR, review, comment, notification, commit, push: the agent owns it."
 version: 1.1.0
 author: Theia
 license: MIT
