@@ -75,7 +75,7 @@ them. Where the two ever disagree, `SKILL.md` wins.
 
 ```bash
 mkdir -p ~/.hermes/skills/software-development/gad-mode
-cp SKILL.md ~/.hermes/skills/software-development/gad-mode/SKILL.md
+cp SKILL.md scenarios.md ~/.hermes/skills/software-development/gad-mode/
 ```
 
 Pair it with the bundled `github` skill: that one carries the command workflows, GAD Mode carries the
@@ -84,7 +84,7 @@ rules. On any conflict, GAD Mode wins on ownership and safety.
 ### Claude Code
 
 ```bash
-mkdir -p .claude/skills/gad-mode && cp SKILL.md .claude/skills/gad-mode/SKILL.md
+mkdir -p .claude/skills/gad-mode && cp SKILL.md scenarios.md .claude/skills/gad-mode/
 ```
 
 ### Any other agent (Codex, Cursor, …)
@@ -92,6 +92,15 @@ mkdir -p .claude/skills/gad-mode && cp SKILL.md .claude/skills/gad-mode/SKILL.md
 Either of the above if the agent reads a skill directory; otherwise the fallback: paste the body of
 [`SKILL.md`](SKILL.md) into `AGENTS.md`, `CLAUDE.md` or your system prompt. It is plain Markdown —
 no tooling required.
+
+## Check it works
+
+After installing, ask your agent:
+
+> "What is the default GAD autonomy level, and what stops a bot reply loop?"
+
+An agent that loaded the skill answers **L2** (branch + PR) and the **bot loop guard**. If it guesses,
+the skill was not loaded — check the path.
 
 ## Adapting
 
