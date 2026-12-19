@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skill: SKILL.md](https://img.shields.io/badge/format-SKILL.md-8a2be2.svg)](SKILL.md)
 
-![GAD Mode flow: GitHub event → agent owns it → proof this turn → one-line report](assets/gad-loop.svg)
+![GAD Mode flow (animated): GitHub event → agent owns it → proof this turn → one-line report — and the loop repeats](assets/gad-flow-animated.svg)
 
 > **One rule above all:** when GitHub work appears, the agent does it — it does not ask "who will do
 > this?" — then reports the link and what it wrote.
