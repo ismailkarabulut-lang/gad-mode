@@ -1,0 +1,12 @@
+name: gad-sema
+label: GAD × Şema Üretici
+kind: standalone
+version: 0.2.0
+author: Theia
+description: >
+  Hermes köprüsü: Şema Üretici'yi (sema_harita) ve kopru'yu (kopru_rapor) alet
+  olarak kaydeder — yol, çıktı sınırı ve hata yönetimi ajandan alınır.
+  Kurallar skills/ altındadır (devral · sema-tani · gad-mode).
+requires_env: []
+provides_tools: [sema_harita, kopru_rapor]
+provides_hooks: []

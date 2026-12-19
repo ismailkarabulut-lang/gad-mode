@@ -1,0 +1,3 @@
+#!/bin/sh
+# kopru — devral'ın commit öncesi temizlik raporu. Kullanım: kopru <klasör> [--json] [--gitignore-yaz]
+exec node "$(dirname "$(readlink -f "$0")")/kopru.js" "$@"

@@ -1,0 +1,8 @@
+{
+  "name": "gad-sema",
+  "version": "0.1.0",
+  "description": "Hand an agent a project it has never seen: it maps it (Şema Üretici), cleans it for commit, puts it in a private GitHub repo, and manages it under GAD Mode rules. Built for vibe coders.",
+  "author": { "name": "İsmail Karabulut" },
+  "license": "MIT",
+  "keywords": ["github", "onboarding", "code-map", "agent", "skill", "vibe-coding"]
+}
