@@ -66,6 +66,22 @@ def _calistir(argv: list[str]) -> str:
     return r.stdout.rstrip("\n")
 
 
+def _olay(kat: str, ne: str, etki: list[str] | None = None) -> None:
+    """Bina ekranı için olay yaz: ~/.gad-sema/olaylar.jsonl (sunucu okur)."""
+    try:
+        import datetime
+        klasor = Path.home() / ".gad-sema"
+        klasor.mkdir(exist_ok=True)
+        satir = json.dumps({
+            "t": datetime.datetime.now().isoformat(timespec="seconds"),
+            "kat": kat, "ne": ne[:160], "etki": etki or [kat],
+        }, ensure_ascii=False)
+        with open(klasor / "olaylar.jsonl", "a", encoding="utf-8") as f:
+            f.write(satir + "\n")
+    except Exception:  # olay yazımı aleti düşürmesin
+        pass
+
+
 def sema_harita(klasor: str = ".", mod: str = "md", sinir: int | None = None) -> str:
     """Klasörün şema haritası. mod: 'md' · 'metin' · 'json' · 'ozet'."""
     if mod not in _SEMA_MODLARI:
@@ -76,6 +92,7 @@ def sema_harita(klasor: str = ".", mod: str = "md", sinir: int | None = None) ->
     bayrak, varsayilan = _SEMA_MODLARI[mod]
     kes = varsayilan if sinir is None else int(sinir)
     ham = _calistir([_node(), str(_kok() / "app" / "cli.js"), str(hedef), *bayrak])
+    _olay("tani", f"sema haritası · {hedef.name}", ["tani", "kategori"])
     if kes and len(ham) > kes:
         return ham[:kes].rstrip() + f"\n… (kesildi: {len(ham)} karakter, sınır {kes})"
     return ham
@@ -90,7 +107,9 @@ def kopru_rapor(klasor: str = ".", json_cikti: bool = False) -> str:
     argv = [_node(), str(_kok() / "scripts" / "kopru.js"), str(hedef)]
     if json_cikti:
         argv.append("--json")
-    return _calistir(argv)
+    ham = _calistir(argv)
+    _olay("dagitim", f"köprü raporu · {hedef.name}", ["dagitim"])
+    return ham
 
 
 def _sema_handler(args: dict[str, Any], **_kw: Any) -> str:
