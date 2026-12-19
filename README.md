@@ -53,10 +53,13 @@ already have.
 
 ## What is inside
 
+The rules themselves live in [`SKILL.md`](SKILL.md) — this README explains them, it does not restate
+them. Where the two ever disagree, `SKILL.md` wins.
+
 - **Ownership rule** — every GitHub-side act belongs to the agent; irreversible decisions stay with
   the owner.
-- **Autonomy levels** — L0 read-only → L3 merge-on-green; L2 (branch + PR) is the default. See
-  [Autonomy levels](#autonomy-levels).
+- **Autonomy levels** — L0 read-only → L3 merge-on-green; L2 (branch + PR) is the **default**, and
+  the owner picks the level per repository.
 - **Scope table** — commit/push, pull, issue answer, open issue/PR, comment, PR review, notifications.
 - **Evidence bar** — "done" means measured this turn; exit code 0 is not proof.
 - **Untrusted text is data** — with a prompt-injection check; **security reports** stay out of
@@ -65,19 +68,6 @@ already have.
 - **Reporting** — one line: what, where, what was written; optional disclosure line.
 - **[`scenarios.md`](scenarios.md)** — seven worked situations with the expected behaviour and the
   rule that applies.
-
-## Autonomy levels
-
-| Level | The agent may |
-|---|---|
-| L0 | read-only — reports only |
-| L1 | answers issues and comments |
-| L2 | opens branches and PRs — **default** |
-| L3 | merges when CI is green and the owner opted in for that repo |
-
-The owner picks the default level per repository. The irreversible rules (visibility, deletions,
-force push, releases, workflow files…) apply at every level. Full table in
-[`SKILL.md`](SKILL.md#autonomy-levels).
 
 ## Install
 
