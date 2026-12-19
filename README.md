@@ -29,6 +29,14 @@ Olay kaynakları: `sema_harita` ve `kopru_rapor` aletleri `~/.gad-sema/olaylar.j
 izlenen depodaki commit ve push'u, `gh` bildirim sayısını kendisi dinler. Olay yoksa kat karanlık
 kalır — süs animasyonu yoktur.
 
+- Piksel görünüm: her kat 160×40 piksellik tuval (tarayıcı ışık · raflara inen dosyalar · konveyör ve bulut · anten halkaları).
+  Kat yalnız aktifken hareket eder; beklerken tek kare çizilir ve durur. `prefers-reduced-motion` açıksa yanık ama durağan kare.
+- Sıra: tanı olayı önce **Tanı merkezi**ni yakar (8 sn), raflar bunun **hemen ardından** (12 sn) başlar.
+- Commit: HEAD değişir **ve** reflog'un son kaydı `commit…` ise (checkout/pull/reset ışık yakmaz). Push: `origin/<dal>` ilerler
+  **ve** yeni uç yerel HEAD'in atasıdır (fetch ile gelen başkasının commit'i push sayılmaz).
+- `gh` yoksa ya da girişsizse **Haber alma** karanlık kalır ve ekran bunu yazar (`/durum.json` → `gh`).
+- `GADSEMA_OLAY=<dosya>`: olay dosyasını değiştirir (testler gerçek dosyayı kirletmesin diye).
+
 ## Güvenlik ilkeleri
 
 Projenin kodu devralma sırasında **çalıştırılmaz** · repo **özel** açılır, public sahibin kararı · sır varsa commit yok ·
@@ -60,13 +68,14 @@ hermes gateway restart
 ```bash
 node test/kopru-test.js     # 13 test
 node app/test/kendi-test.js            # 22 test (Şema Üretici motoru)
-python3 hermes/duman-testi.py          # 7 adım: Hermes köprüsü (alet + skill kaydı + gerçek çıktılar)
+python3 hermes/duman-testi.py          # 8 adım: Hermes köprüsü (alet + skill kaydı + gerçek çıktılar + olay yazımı)
+node test/bina-test.js                 # 11 test: bina sunucusu (olay→ışık, sıra, süre, git) + piksel çizim
 ```
 
 ## Durum — v0.2
 
 Denendi: köprü betiği (13 test), sema motoru (22 test), yerel `git init → commit → push` akışı sahte uzak depoyla.
-Hermes köprüsü (`hermes/`): iki alet + üç skill kaydı, duman testi 7 adım — geçti (19.12).
+Hermes köprüsü (`hermes/`): iki alet + üç skill kaydı, duman testi 8 adım — geçti (19.12). Bina: 11 test.
 **Henüz denenmedi:** gerçek `gh repo create` (GitHub girişi gerekir) ve skill'lerin bir ajan tarafından baştan sona yürütülmesi.
 
 Sıradaki: sema'ya Markdown bağı + frontmatter okuması (skill klasörleri düzgün haritalansın) · Dart/Go/PHP/Swift desteği ·

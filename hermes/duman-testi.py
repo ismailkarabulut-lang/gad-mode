@@ -5,9 +5,16 @@
 Hedef: bu deponun kendisi (app/ + skills/ + scripts/) ve ~/projeler/gad-mode.
 """
 import importlib.util
+import json
+import os
 import sys
+import tempfile
 import time
 from pathlib import Path
+
+# Test, gerçek ~/.gad-sema/olaylar.jsonl'a yazmasın: bina ekranı sahte ışık yakmasın.
+_OLAY = Path(tempfile.mkdtemp(prefix="gad-olay-")) / "olaylar.jsonl"
+os.environ["GADSEMA_OLAY"] = str(_OLAY)
 
 KOK = Path(__file__).resolve().parents[1]
 MOD = KOK / "hermes" / "__init__.py"
@@ -60,6 +67,11 @@ print("6) kopru_rapor --json ✓ ", len(rapor_j), "karakter")
 hata = mod._sema_handler({"klasor": "/olmayan/klasor"})
 assert hata.startswith("HATA:"), "olmayan klasör sessiz geçmemeli"
 print("7) hata yakalama ✓ ", hata[:60])
+
+satirlar = [json.loads(x) for x in _OLAY.read_text(encoding="utf-8").splitlines() if x.strip()]
+assert {x["kat"] for x in satirlar} == {"tani", "dagitim"}, f"olay katları: {satirlar}"
+assert any(x["kat"] == "tani" and x["etki"] == ["tani", "kategori"] for x in satirlar), "tanı olayı kategoriyi etkilemiyor"
+print(f"8) bina olayları ✓  {len(satirlar)} satır, geçici dosyaya yazıldı (gerçek olay dosyası kirlenmedi)")
 
 print("DUMAN TESTİ GEÇTİ")
 sys.exit(0)

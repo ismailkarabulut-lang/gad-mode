@@ -66,17 +66,23 @@ def _calistir(argv: list[str]) -> str:
     return r.stdout.rstrip("\n")
 
 
+def _olay_dosyasi() -> Path:
+    """Olay dosyası: GADSEMA_OLAY (testler için) → ~/.gad-sema/olaylar.jsonl."""
+    ozel = os.environ.get("GADSEMA_OLAY")
+    return Path(ozel).expanduser() if ozel else Path.home() / ".gad-sema" / "olaylar.jsonl"
+
+
 def _olay(kat: str, ne: str, etki: list[str] | None = None) -> None:
     """Bina ekranı için olay yaz: ~/.gad-sema/olaylar.jsonl (sunucu okur)."""
     try:
         import datetime
-        klasor = Path.home() / ".gad-sema"
-        klasor.mkdir(exist_ok=True)
+        dosya = _olay_dosyasi()
+        dosya.parent.mkdir(parents=True, exist_ok=True)
         satir = json.dumps({
             "t": datetime.datetime.now().isoformat(timespec="seconds"),
             "kat": kat, "ne": ne[:160], "etki": etki or [kat],
         }, ensure_ascii=False)
-        with open(klasor / "olaylar.jsonl", "a", encoding="utf-8") as f:
+        with open(dosya, "a", encoding="utf-8") as f:
             f.write(satir + "\n")
     except Exception:  # olay yazımı aleti düşürmesin
         pass

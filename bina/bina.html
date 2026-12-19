@@ -6,91 +6,48 @@
 <title>gad-sema · Bina</title>
 <style>
   :root{
-    --bg:#0c0a15; --panel:#151024; --panel2:#1c1630; --line:#2b2344;
-    --gold:#f0c96b; --teal:#4fe3ff; --purple:#8f5ce6; --green:#54d172; --red:#ee5873;
-    --txt:#edf3ff; --dim:#8a8fa8;
+    --bg:#0c0a15; --panel:#151024; --line:#2b2344; --line2:#3a3260;
+    --gold:#f0c96b; --teal:#4fe3ff; --purple:#b48cff; --green:#54d172; --red:#ee5873;
+    --txt:#edf3ff; --dim:#9298b0;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;background:radial-gradient(900px 500px at 50% -10%,#1d1636,#0c0a15 65%);color:var(--txt);
-    font-family:ui-monospace,"DejaVu Sans Mono",Menlo,monospace}
+  html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);
+    font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;-webkit-font-smoothing:none}
   .sayfa{max-width:920px;margin:0 auto;padding:26px 16px 40px}
-  header{text-align:center;margin-bottom:14px}
-  header h1{margin:0;font-size:21px;letter-spacing:.24em}
-  header p{margin:6px 0 0;color:var(--dim);font-size:12.5px;letter-spacing:.05em}
-  .bina{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);
-    box-shadow:0 18px 60px #0008}
-  .cati{background:linear-gradient(180deg,#241a40,#171030);border-bottom:2px solid var(--line);
-    padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
-  .cati b{letter-spacing:.2em;font-size:13px;color:var(--gold)}
-  .cati span{font-size:11px;color:var(--dim)}
-  .kat{display:grid;grid-template-columns:180px 1fr 210px;gap:12px;align-items:center;
-    padding:14px 16px;border-bottom:2px solid var(--line);background:linear-gradient(180deg,#161027,#120e20)}
+  header{text-align:center;margin-bottom:16px}
+  header h1{margin:0;font-size:22px;letter-spacing:.24em;text-shadow:3px 3px 0 #000}
+  header p{margin:8px 0 0;color:var(--dim);font-size:12.5px}
+
+  /* bina: köşeli, basamaklı piksel çerçeve */
+  .bina{border:4px solid var(--line2);background:var(--panel);box-shadow:6px 6px 0 #000,0 0 0 2px #000}
+  .cati{background:#241a40;border-bottom:4px solid var(--line2);padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+  .cati b{letter-spacing:.2em;font-size:13px;color:var(--gold);text-shadow:2px 2px 0 #000}
+  .cati span{font-size:11.5px;color:var(--dim)}
+
+  .kat{--acc:var(--teal);display:grid;grid-template-columns:180px minmax(0,480px) 1fr;gap:14px;align-items:center;
+    padding:12px 14px;border-bottom:4px solid var(--line2);background:#120e20}
   .kat:last-of-type{border-bottom:none}
-  .tabela{font-size:13px;letter-spacing:.12em;color:var(--dim);line-height:1.35}
-  .tabela b{display:block;font-size:14px;letter-spacing:.1em;color:var(--txt)}
-  .sahne{position:relative;height:74px;border:2px solid var(--line);border-radius:8px;
-    background:#0e0a1a;overflow:hidden}
-  .gosterge{display:flex;align-items:center;gap:9px;min-width:0}
-  .led{width:14px;height:14px;border-radius:50%;background:#3a3352;box-shadow:inset 0 0 0 2px #0006;flex:none}
-  .kat.aktif .led{background:var(--green);box-shadow:0 0 12px var(--green),0 0 26px #54d17288;animation:nefes 1s ease-in-out infinite}
-  .kat.aktif.hata .led{background:var(--red);box-shadow:0 0 12px var(--red)}
-  .durum{font-size:11.5px;color:var(--dim);line-height:1.3;overflow:hidden;display:-webkit-box;
-    -webkit-line-clamp:2;-webkit-box-orient:vertical}
+  #kat-tani{--acc:#4fe3ff} #kat-kategori{--acc:#f0c96b} #kat-dagitim{--acc:#b48cff} #kat-haber{--acc:#54d172}
+  .tabela{font-size:12px;color:var(--dim);line-height:1.4}
+  .tabela b{display:block;font-size:14px;letter-spacing:.08em;color:var(--txt);text-shadow:2px 2px 0 #000}
+  .kat.aktif .tabela b{color:var(--acc)}
+
+  /* sahne: 160×40 mantıksal piksel, 3× büyütülmüş */
+  .sahne{border:4px solid var(--line2);background:#0e0a1a;line-height:0}
+  .sahne canvas{display:block;width:100%;height:auto;aspect-ratio:4/1;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+  .kat.aktif .sahne{border-color:var(--acc);box-shadow:0 0 0 2px #000,0 0 18px color-mix(in srgb,var(--acc) 45%,transparent)}
+
+  .gosterge{display:flex;align-items:center;gap:10px;min-width:0}
+  .led{width:14px;height:14px;background:#3a3352;box-shadow:inset 0 0 0 2px #0008;flex:none}
+  .kat.aktif .led{background:var(--green);box-shadow:0 0 0 2px #000,0 0 10px var(--green);animation:yan 1s steps(2,end) infinite}
+  @keyframes yan{50%{box-shadow:0 0 0 2px #000,0 0 3px var(--green)}}
+  .durum{font-size:11.5px;color:var(--dim);line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
   .kat.aktif .durum{color:var(--txt)}
-  @keyframes nefes{50%{box-shadow:0 0 4px var(--green),0 0 10px #54d17266}}
 
-  /* ---------- 4 · TANI: tarayıcı ışık dosyaların üstünde gezer ---------- */
-  .dosyalar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px}
-  .dosyalar i{display:block;width:26px;height:34px;border:2px solid #3a3260;border-radius:3px;
-    background:linear-gradient(180deg,#241c44,#191330)}
-  .tarayici{position:absolute;top:0;bottom:0;width:26px;left:0;opacity:0;
-    background:linear-gradient(90deg,transparent,#4fe3ff44 35%,#4fe3ffaa 50%,#4fe3ff44 65%,transparent)}
-  .aktif .tarayici{opacity:1;animation:tarama 2.2s linear infinite}
-  @keyframes tarama{from{left:-26px}to{left:100%}}
-
-  /* ---------- 3 · KATEGORİZASYON: raflara dosya iner ---------- */
-  .raflar{position:absolute;inset:10px;display:flex;flex-direction:column;justify-content:space-between}
-  .raf{position:relative;height:18px;border-bottom:2px solid #3a3260}
-  .raf i{position:absolute;bottom:0;width:14px;height:16px;border:2px solid var(--gold);border-radius:2px;
-    background:#241c44;opacity:.35}
-  .raf i:nth-child(1){left:8%} .raf i:nth-child(2){left:34%} .raf i:nth-child(3){left:60%} .raf i:nth-child(4){left:84%}
-  .aktif .raf i{opacity:1;animation:rafin 1.2s cubic-bezier(.2,.9,.3,1) both}
-  .aktif .raf:nth-child(2) i{animation-delay:.15s}
-  .aktif .raf:nth-child(3) i{animation-delay:.3s}
-  @keyframes rafin{0%{transform:translateY(-26px);opacity:.2}60%{transform:translateY(0);opacity:1}100%{transform:translateY(0)}}
-
-  /* ---------- 2 · DAĞITIM: konveyör + yukarı ok ---------- */
-  .bant{position:absolute;left:10px;right:44px;bottom:14px;height:14px;border:2px solid #3a3260;border-radius:4px;
-    background:repeating-linear-gradient(90deg,#221a3e 0 10px,#2d2352 10px 20px);background-size:20px 100%}
-  .aktif .bant{animation:bant 0.6s linear infinite}
-  @keyframes bant{to{background-position:-20px 0}}
-  .koli{position:absolute;bottom:28px;left:16px;width:20px;height:16px;border:2px solid var(--gold);border-radius:3px;background:#241c44}
-  .aktif .koli{animation:koli 2.4s linear infinite}
-  @keyframes koli{0%{left:14px}100%{left:calc(100% - 54px)}}
-  .ok{position:absolute;right:12px;top:12px;font-size:20px;color:#3a3260;line-height:1}
-  .aktif .ok{color:var(--gold);animation:okp 1s ease-in-out infinite}
-  @keyframes okp{50%{transform:translateY(-4px)}}
-
-  /* ---------- 1 · HABER ALMA: anten + halkalar ---------- */
-  .anten{position:absolute;left:26px;bottom:14px;width:2px;height:34px;background:#3a3260}
-  .anten::after{content:"";position:absolute;left:-6px;top:-2px;width:14px;height:10px;border:2px solid #3a3260;border-radius:50% 50% 0 0}
-  .halka{position:absolute;left:9px;top:30px;width:36px;height:36px;border:2px solid var(--teal);border-radius:50%;opacity:0}
-  .aktif .halka{animation:halka 1.8s ease-out infinite}
-  .aktif .halka:nth-child(2){animation-delay:.6s}
-  .aktif .halka:nth-child(3){animation-delay:1.2s}
-  @keyframes halka{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-  .zarf{position:absolute;right:26px;top:16px;width:50px;height:32px;border:2px solid var(--teal);border-radius:4px;
-    background:#141c33;opacity:.35}
-  .zarf::after{content:"";position:absolute;left:2px;right:2px;top:2px;height:14px;border-bottom:2px solid var(--teal);
-    transform:skewY(0)}
-  .aktif .zarf{opacity:1;animation:zarf 1.4s ease-in-out infinite}
-  @keyframes zarf{50%{transform:translateY(-4px)}}
-
-  footer{margin-top:14px;color:var(--dim);font-size:11.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  #olaylar{width:100%;color:var(--dim);font-size:11.5px;margin-top:8px;line-height:1.5}
+  footer{margin-top:16px;color:var(--dim);font-size:11.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  #olaylar{width:100%;margin-top:6px;line-height:1.55}
   #uyari{color:var(--red)}
-  @media (max-width:640px){.kat{grid-template-columns:1fr;gap:8px}.tabela{font-size:12px}}
-  @media (prefers-reduced-motion:reduce){.aktif *{animation:none !important}}
+  @media (max-width:760px){.kat{grid-template-columns:1fr;gap:8px}}
 </style>
 </head>
 <body>
@@ -104,36 +61,26 @@
     <div class="cati"><b>BİNA</b><span id="canli">bağlanıyor…</span></div>
 
     <section class="kat" id="kat-tani">
-      <div class="tabela"><b>TANI MERKEZİ</b>4. kat · sema klasiği</div>
-      <div class="sahne"><div class="tarayici"></div><div class="dosyalar"><i></i><i></i><i></i><i></i></div></div>
+      <div class="tabela"><b>TANI MERKEZİ</b>4. kat · sema haritası çalışınca</div>
+      <div class="sahne"><canvas id="cv-tani" width="160" height="40" aria-label="Tanı merkezi: tarayıcı ışık dosyaların üstünde gezer"></canvas></div>
       <div class="gosterge"><span class="led"></span><span class="durum">bekliyor</span></div>
     </section>
 
     <section class="kat" id="kat-kategori">
-      <div class="tabela"><b>KATEGORİZASYON</b>3. kat · dosyalar raflara</div>
-      <div class="sahne"><div class="raflar">
-        <div class="raf"><i></i><i></i><i></i><i></i></div>
-        <div class="raf"><i></i><i></i><i></i><i></i></div>
-        <div class="raf"><i></i><i></i><i></i><i></i></div>
-      </div></div>
+      <div class="tabela"><b>KATEGORİZASYON</b>3. kat · dosyalar raflara dizilir</div>
+      <div class="sahne"><canvas id="cv-kategori" width="160" height="40" aria-label="Kategorizasyon: dosyalar raflara iner"></canvas></div>
       <div class="gosterge"><span class="led"></span><span class="durum">bekliyor</span></div>
     </section>
 
     <section class="kat" id="kat-dagitim">
-      <div class="tabela"><b>DAĞITIM MERKEZİ</b>2. kat · commit ve push</div>
-      <div class="sahne"><div class="bant"></div><div class="koli"></div><div class="ok">↑</div></div>
+      <div class="tabela"><b>DAĞITIM MERKEZİ</b>2. kat · git commit / push</div>
+      <div class="sahne"><canvas id="cv-dagitim" width="160" height="40" aria-label="Dağıtım merkezi: konveyör kolileri buluta taşır"></canvas></div>
       <div class="gosterge"><span class="led"></span><span class="durum">bekliyor</span></div>
     </section>
 
     <section class="kat" id="kat-haber">
-      <div class="tabela"><b>HABER ALMA</b>1. kat · gelen mesaj, bildirim</div>
-      <div class="sahne">
-        <div class="anten"></div>
-        <div class="halka" style="left:9px;top:30px"></div>
-        <div class="halka"></div>
-        <div class="halka"></div>
-        <div class="zarf"></div>
-      </div>
+      <div class="tabela"><b>HABER ALMA</b>1. kat · gh bildirimi artınca</div>
+      <div class="sahne"><canvas id="cv-haber" width="160" height="40" aria-label="Haber alma: anten halkaları, gelen zarf"></canvas></div>
       <div class="gosterge"><span class="led"></span><span class="durum">bekliyor</span></div>
     </section>
   </div>
@@ -147,31 +94,208 @@
 
 <script>
 "use strict";
+/* ---------- piksel çizim: her kat 160×40 mantıksal piksel, tam sayı koordinat ---------- */
 const KATLAR = ["tani", "kategori", "dagitim", "haber"];
-const saat = (s) => { const d = new Date(s); return d.toTimeString().slice(0, 5); };
+const W = 160, H = 40, ZEMIN = 37;
+const RENK = {
+  bg: "#0e0a1a", cizgi: "#3a3260", dolgu: "#1c1630", dolgu2: "#241c44",
+  teal: "#4fe3ff", tealK: "#1f6f84", altin: "#f0c96b", altinK: "#7a6330",
+  mor: "#b48cff", morK: "#5b4690", yesil: "#54d172", yesilK: "#27683a", kirmizi: "#ee5873",
+};
+const KATEGORI_RENK = [RENK.teal, RENK.altin, RENK.mor, RENK.yesil];
+
+function r(c, x, y, w, h, renk, alfa) {
+  c.globalAlpha = alfa === undefined ? 1 : alfa;
+  c.fillStyle = renk;
+  c.fillRect(Math.round(x), Math.round(y), w, h);
+  c.globalAlpha = 1;
+}
+function cizgi(c, x0, y0, x1, y1, renk, alfa) {            // Bresenham: pikselden pikselden doğru
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+  let e = dx + dy;
+  for (;;) {
+    r(c, x0, y0, 1, 1, renk, alfa);
+    if (x0 === x1 && y0 === y1) break;
+    const e2 = 2 * e;
+    if (e2 >= dy) { e += dy; x0 += sx; }
+    if (e2 <= dx) { e += dx; y0 += sy; }
+  }
+}
+function halka(c, cx, cy, yaricap, renk, alfa, yMax) {      // orta nokta çemberi
+  let x = yaricap, y = 0, e = 1 - yaricap;
+  const nok = (px, py) => { if (py <= yMax) r(c, px, py, 1, 1, renk, alfa); };
+  while (x >= y) {
+    nok(cx + x, cy + y); nok(cx - x, cy + y); nok(cx + x, cy - y); nok(cx - x, cy - y);
+    nok(cx + y, cy + x); nok(cx - y, cy + x); nok(cx + y, cy - x); nok(cx - y, cy - x);
+    y++;
+    if (e < 0) e += 2 * y + 1; else { x--; e += 2 * (y - x) + 1; }
+  }
+}
+function zemin(c) {
+  r(c, 0, 0, W, H, RENK.bg);
+  r(c, 0, ZEMIN, W, 3, RENK.cizgi);
+}
+const adim = (T, ms) => Math.floor(T / ms);                 // piksel adımı: hareket kare kare
+
+/* ---------- 4 · TANI: tarayıcı ışık dosyaların üstünde gezer, harita düğümleri belirir ---------- */
+const DUGUM = [[108, 12], [124, 30], [138, 10], [150, 26], [114, 31]];
+const BAG = [[0, 1], [0, 2], [1, 3], [2, 3], [0, 4], [4, 1]];
+function cizTani(c, aktif, T) {
+  zemin(c);
+  const faz = aktif ? (T % 2400) / 2400 : 0;
+  const isik = 8 + faz * 96;                                  // tarayıcı x (dosya alanı 8..104)
+  r(c, 4, 6, 100, 1, RENK.cizgi);                             // ray
+  for (let i = 0; i < 6; i++) {
+    const x = 8 + i * 15, y = 24, yanik = aktif && Math.abs(x + 5 - isik) < 8;
+    const k = yanik ? RENK.teal : RENK.cizgi;
+    r(c, x, y, 10, 13, k); r(c, x + 1, y + 1, 8, 11, yanik ? "#12303c" : RENK.dolgu2);
+    r(c, x + 7, y, 3, 3, k);                                  // kırık köşe
+    for (let s = 0; s < 3; s++) r(c, x + 2, y + 4 + s * 3, 5 - (s === 2 ? 2 : 0), 1, yanik ? RENK.teal : RENK.cizgi);
+  }
+  if (aktif) {
+    const hx = Math.round(isik);
+    r(c, hx - 5, 4, 10, 5, RENK.teal); r(c, hx - 3, 5, 6, 2, "#0b2a33");   // kafa
+    for (let yy = 9; yy < ZEMIN; yy += 1) {                  // ışık huzmesi: aşağı genişler
+      const gen = 1 + Math.floor((yy - 9) / 8);
+      r(c, hx - gen, yy, gen * 2 + 1, 1, RENK.teal, 0.10 + 0.05 * ((yy + adim(T, 90)) % 2));
+    }
+    r(c, hx, 9, 1, ZEMIN - 9, RENK.teal, 0.8);
+  } else {
+    r(c, 4, 4, 10, 5, RENK.cizgi); r(c, 6, 5, 6, 2, RENK.dolgu);
+  }
+  const goster = aktif ? Math.floor(faz * BAG.length * 1.3) : 0;           // harita bağları taramayla çıkar
+  BAG.forEach((b, i) => cizgi(c, DUGUM[b[0]][0] + 2, DUGUM[b[0]][1] + 2, DUGUM[b[1]][0] + 2, DUGUM[b[1]][1] + 2,
+    aktif && i < goster ? RENK.teal : RENK.cizgi, aktif && i < goster ? 1 : 0.5));
+  DUGUM.forEach((d, i) => {
+    const var_ = aktif && BAG.some((b, j) => j < goster && (b[0] === i || b[1] === i));
+    r(c, d[0], d[1], 5, 5, var_ ? RENK.teal : RENK.cizgi); r(c, d[0] + 1, d[1] + 1, 3, 3, var_ ? "#cffaff" : RENK.dolgu);
+  });
+}
+
+/* ---------- 3 · KATEGORİZASYON: dosyalar raflara tek tek iner ---------- */
+const RAF_Y = [11, 23, 35], SLOT = 8, DONGU = 4600, DUSME = 420;
+function cizKategori(c, aktif, T) {
+  zemin(c);
+  r(c, 0, ZEMIN, W, 3, RENK.cizgi);
+  RAF_Y.forEach((ry) => r(c, 6, ry, 148, 2, RENK.cizgi));
+  const faz = T % DONGU;
+  RAF_Y.forEach((ry, s) => {
+    for (let i = 0; i < SLOT; i++) {
+      const x = 10 + i * 18, hedef = ry - 8;
+      if (!aktif) { r(c, x, ry - 2, 9, 1, RENK.dolgu2); continue; }       // boş yuva izi
+      const bas = (s * SLOT + i) * 120, gecen = faz - bas;
+      if (gecen < 0 || faz > DONGU - 350) continue;                       // dongu sonunda raflar boşalır
+      const renk = KATEGORI_RENK[(i + s) % 4];
+      const y = gecen >= DUSME ? hedef : -9 + Math.round(((hedef + 9) * Math.min(1, gecen / DUSME)) / 3) * 3;
+      r(c, x, y, 9, 8, renk); r(c, x + 1, y + 1, 7, 6, RENK.dolgu2);
+      r(c, x + 2, y + 2, 5, 1, renk); r(c, x + 2, y + 4, 3, 1, renk);
+      if (gecen >= DUSME && gecen < DUSME + 140) r(c, x - 1, hedef + 7, 11, 1, renk, 0.7);   // yerleşme parlaması
+    }
+  });
+}
+
+/* ---------- 2 · DAĞITIM: konveyör kolileri taşır, son koli buluta yükselir ---------- */
+function cizDagitim(c, aktif, T) {
+  zemin(c);
+  const bantY = 29;
+  r(c, 4, bantY, 126, 7, RENK.cizgi); r(c, 5, bantY + 1, 124, 5, RENK.dolgu);
+  const kay = aktif ? adim(T, 70) % 8 : 0;
+  for (let x = 6 - kay; x < 128; x += 8) if (x >= 5) r(c, x, bantY + 2, Math.min(4, 128 - x), 3, aktif ? RENK.morK : RENK.dolgu2);
+  r(c, 2, bantY - 1, 5, 9, aktif ? RENK.mor : RENK.cizgi); r(c, 127, bantY - 1, 5, 9, aktif ? RENK.mor : RENK.cizgi);
+  const PATIKA = 148;
+  if (aktif) {
+    for (let k = 0; k < 3; k++) {
+      const pos = (T * 0.028 + k * 46) % PATIKA;
+      const bx = Math.min(pos, 126) + 4, by = pos <= 126 ? bantY - 9 : bantY - 9 - Math.floor((pos - 126) / 2) * 2;
+      const x = pos <= 126 ? bx : 130;
+      r(c, x, by, 12, 9, RENK.altin); r(c, x + 1, by + 1, 10, 7, "#3a2f14"); r(c, x + 5, by, 2, 9, RENK.altin);
+    }
+  } else {
+    r(c, 14, bantY - 9, 12, 9, RENK.cizgi); r(c, 15, bantY - 8, 10, 7, RENK.dolgu); r(c, 19, bantY - 9, 2, 9, RENK.cizgi);
+  }
+  r(c, 135, 14, 2, bantY - 14, aktif ? RENK.morK : RENK.dolgu2);                 // asansör rayı
+  const bulut = aktif ? (adim(T, 260) % 2 ? RENK.altin : "#fff1c2") : RENK.cizgi;   // bulut (origin)
+  r(c, 136, 8, 20, 6, bulut); r(c, 140, 4, 8, 4, bulut); r(c, 146, 2, 6, 3, bulut); r(c, 133, 10, 5, 4, bulut);
+  r(c, 138, 10, 16, 2, aktif ? "#7a6330" : RENK.dolgu);
+  const ok = aktif ? (adim(T, 200) % 3) : 0;                                      // yukarı ok
+  r(c, 143, 18 - ok, 2, 6, aktif ? RENK.altin : RENK.cizgi); r(c, 141, 20 - ok, 6, 1, aktif ? RENK.altin : RENK.cizgi);
+  r(c, 142, 19 - ok, 4, 1, aktif ? RENK.altin : RENK.cizgi);
+}
+
+/* ---------- 1 · HABER: anten halkaları, soldan gelen sinyal, zıplayan zarf ---------- */
+function cizHaber(c, aktif, T) {
+  zemin(c);
+  const ax = 18;
+  r(c, ax, 12, 2, ZEMIN - 12, aktif ? RENK.yesil : RENK.cizgi);                   // direk
+  r(c, ax - 6, 8, 14, 2, aktif ? RENK.yesil : RENK.cizgi); r(c, ax - 4, 10, 10, 2, aktif ? RENK.yesilK : RENK.dolgu2);
+  r(c, ax - 2, 33, 6, 4, RENK.cizgi);                                             // kaide
+  if (aktif) {
+    for (let k = 0; k < 3; k++) {
+      const yr = Math.floor(((T * 0.018 + k * 9) % 27) / 1) + 3;
+      halka(c, ax + 1, 9, yr, RENK.yesil, Math.max(0.1, 1 - yr / 30), ZEMIN - 2);
+    }
+    for (let k = 0; k < 5; k++) {                                                 // zarftan antene giden sinyal noktaları
+      const sx = 120 - ((T * 0.05 + k * 20) % 100);
+      if (sx > ax + 8) r(c, sx, 20 + (adim(T, 150) + k) % 2, 3, 2, RENK.yesil, 0.9);
+    }
+  }
+  const zy = aktif ? 14 - (adim(T, 220) % 2) * 2 : 14;
+  const zk = aktif ? RENK.yesil : RENK.cizgi;
+  r(c, 124, zy, 28, 18, zk); r(c, 125, zy + 1, 26, 16, aktif ? "#10261a" : RENK.dolgu);
+  cizgi(c, 126, zy + 2, 138, zy + 11, zk); cizgi(c, 150, zy + 2, 138, zy + 11, zk);   // zarf kapağı
+  if (aktif) { r(c, 147, zy - 4, 9, 9, RENK.kirmizi); r(c, 149, zy - 2, 5, 5, "#ffd0d8"); }   // bildirim rozeti
+}
+
+const CIZIM = { tani: cizTani, kategori: cizKategori, dagitim: cizDagitim, haber: cizHaber };
+function ciz(kat, aktif, T) {
+  const cv = document.getElementById("cv-" + kat);
+  const c = cv && cv.getContext("2d");
+  if (c) CIZIM[kat](c, !!aktif, T);
+}
+
+/* ---------- canlı durum + çizim döngüsü ---------- */
+const AZ_HAREKET = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const durumlar = {}, kirli = {}, sonKare = {};
+const saat = (s) => new Date(s).toTimeString().slice(0, 5);
+const kacis = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
 function yaz(d) {
   for (const k of KATLAR) {
     const el = document.getElementById("kat-" + k);
     const s = (d.katlar || {})[k];
     if (!s) continue;
+    if (!!durumlar[k] !== !!s.aktif) kirli[k] = true;
+    durumlar[k] = !!s.aktif;
     el.classList.toggle("aktif", !!s.aktif);
-    el.querySelector(".durum").textContent = s.aktif
-      ? "çalışıyor · " + (s.ne || "")
-      : s.son ? "son " + saat(s.son) + " · " + (s.ne || "") : "bekliyor";
+    let metin = s.aktif ? "çalışıyor · " + (s.ne || "") : s.son ? "son " + saat(s.son) + " · " + (s.ne || "") : "bekliyor";
+    if (k === "haber" && !s.aktif && !s.son && d.gh && d.gh !== "hazır") {
+      metin = d.gh === "bekleniyor" ? "gh denetleniyor" : "gh " + d.gh + " — bildirim izlenmiyor";
+    }
+    el.querySelector(".durum").textContent = metin;
   }
   const o = (d.olaylar || []).slice().reverse().slice(0, 6);
   document.getElementById("olaylar").innerHTML = o.length
-    ? o.map((e) => saat(new Date(e.t).toISOString()) + " · " + (e.kat || "") + " · " + (e.ne || "")).join("<br>")
+    ? o.map((e) => saat(e.t) + " · " + kacis(e.kat || "") + " · " + kacis(e.ne || "")).join("<br>")
     : "henüz olay yok";
   document.getElementById("canli").textContent = "canlı · " + saat(d.simdi);
 }
 
+function kare(T) {
+  for (const k of KATLAR) {
+    if (durumlar[k]) {
+      if (AZ_HAREKET) { if (kirli[k]) { ciz(k, true, 1500); kirli[k] = false; } }   // hareket azaltma: durağan, yanık kare
+      else if (!(T - (sonKare[k] || 0) < 55)) { ciz(k, true, T); sonKare[k] = T; }
+    } else if (kirli[k] !== false) { ciz(k, false, 0); kirli[k] = false; }
+  }
+  requestAnimationFrame(kare);
+}
+
 async function tazele() {
   try {
-    const r = await fetch("/durum.json", { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status);
-    yaz(await r.json());
+    const rs = await fetch("/durum.json", { cache: "no-store" });
+    if (!rs.ok) throw new Error(rs.status);
+    yaz(await rs.json());
     document.getElementById("uyari").textContent = "";
   } catch (e) {
     document.getElementById("canli").textContent = "sunucu yok";
@@ -179,6 +303,8 @@ async function tazele() {
   }
   setTimeout(tazele, 1000);
 }
+for (const k of KATLAR) kirli[k] = true;
+requestAnimationFrame(kare);
 tazele();
 </script>
 </body>
