@@ -14,6 +14,20 @@ Yabancı uygulama → 1 Tanı (sema) → 2 Köprü (kopru) → 3 Repoya al (öze
 | `app/` | Şema Üretici: pencere (`baslat.sh`) ve tarayıcısız `cli.js` / `sema` |
 | `scripts/kopru.js` | Commit öncesi rapor: sır dosyaları, anahtar biçimli satırlar, `.gitignore` eksikleri, büyük/ikili dosya. Sır **değerini** asla yazmaz, hiçbir şey silmez |
 | `hermes/` | Hermes köprüsü: iki alet (`sema_harita`, `kopru_rapor`) + üç skill kaydı; skill'ler `skills/` klasöründen okunur, kopya yok |
+| `bina/` | Canlı durum ekranı: dört kat + sunucu (`sunucu.js`). Işık = gerçek olay (sema · commit/push · gh bildirimi) |
+
+## Bina — canlı durum ekranı
+
+`bina/` — devral'ın dört katı: **Tanı merkezi** (sema haritası), **Kategorizasyon** (dosyalar raflara),
+**Dağıtım merkezi** (commit ve push), **Haber alma** (gh bildirimleri). Işık yalnız gerçek olayda yanar.
+
+```bash
+node bina/sunucu.js --port 8781     # http://127.0.0.1:8781/
+```
+
+Olay kaynakları: `sema_harita` ve `kopru_rapor` aletleri `~/.gad-sema/olaylar.jsonl`a yazar; sunucu
+izlenen depodaki commit ve push'u, `gh` bildirim sayısını kendisi dinler. Olay yoksa kat karanlık
+kalır — süs animasyonu yoktur.
 
 ## Güvenlik ilkeleri
 
