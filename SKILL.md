@@ -1,6 +1,6 @@
 ---
 name: gad-mode
-description: "Use when GitHub work appears — issue, pull request, review, comment, notification, commit, push, gh CLI: the agent owns GitHub work by default, with evidence, secret-safety and owner-only irreversible decisions."
+description: "Use when GitHub work: issue/PR/review/comment/commit/push"
 version: 1.1.0
 author: Theia
 license: MIT
@@ -139,3 +139,8 @@ Real incidents only — nothing invented.
 Replace the examples and local details with your own: your account, your repo list, your watcher.
 The rules are portable; the examples are not. This skill was built by one owner and one agent
 working side by side every day — each rule here was paid for by a real mistake.
+
+## Worked examples
+
+[`scenarios.md`](scenarios.md) carries seven worked situations — each with the expected behaviour and
+the rule that applies.
