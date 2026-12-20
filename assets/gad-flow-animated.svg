@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="GAD Mode flow (animated): GitHub event, agent owns it, proof this turn, one-line report, and the loop repeats">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9a94e"/>
+      <stop offset="0.5" stop-color="#fff0bd"/>
+      <stop offset="1" stop-color="#d9a94e"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2b2c48"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8f5ce6"/>
+    </marker>
+    <radialGradient id="vig" cx="0.5" cy="0.42" r="0.78">
+      <stop offset="0.5" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="400" rx="18" fill="#17182c"/>
+  <rect width="960" height="400" rx="18" fill="url(#dots)"/>
+  <rect width="960" height="400" rx="18" fill="url(#vig)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="480" y="56" text-anchor="middle" font-size="34" font-weight="800" letter-spacing="8" fill="url(#gold)" filter="url(#glow)">GAD MODE</text>
+    <text x="480" y="82" text-anchor="middle" font-size="12" letter-spacing="6" fill="#8f9bc0">GIT AGENT DELEGATION</text>
+    <text x="480" y="104" text-anchor="middle" font-size="12" fill="#c8b06b">the agent owns GitHub work — with proof, not promises</text>
+
+    <!-- panel 1 -->
+    <rect x="36" y="120" width="186" height="130" rx="10" fill="#1e1f3a" stroke="#3b3d5c" stroke-width="1.5"/>
+    <rect x="36" y="120" width="186" height="130" rx="10" fill="none" stroke="#f0c96b" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" values="0;0.9;0.15;0;0" keyTimes="0;0.04;0.22;0.3;1" dur="8s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <text x="52" y="146" font-size="11" letter-spacing="2" fill="#f0c96b">01</text>
+    <text x="52" y="168" font-size="13" font-weight="700" letter-spacing="1" fill="#edf3ff">GITHUB EVENT</text>
+    <text x="52" y="194" font-size="11.5" fill="#9cb0c9">issue · PR · review</text>
+    <text x="52" y="212" font-size="11.5" fill="#9cb0c9">notification</text>
+    <text x="52" y="230" font-size="11.5" fill="#778199">anything on GitHub</text>
+
+    <!-- panel 2 -->
+    <rect x="270" y="120" width="186" height="130" rx="10" fill="#1e1f3a" stroke="#3b3d5c" stroke-width="1.5"/>
+    <rect x="270" y="120" width="186" height="130" rx="10" fill="none" stroke="#f0c96b" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" values="0;0.9;0.15;0;0" keyTimes="0;0.04;0.22;0.3;1" dur="8s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="286" y="146" font-size="11" letter-spacing="2" fill="#f0c96b">02</text>
+    <text x="286" y="168" font-size="13" font-weight="700" letter-spacing="1" fill="#edf3ff">AGENT OWNS IT</text>
+    <text x="286" y="194" font-size="11.5" fill="#9cb0c9">reads the thread</text>
+    <text x="286" y="212" font-size="11.5" fill="#9cb0c9">measures, then acts</text>
+    <text x="286" y="230" font-size="11.5" fill="#778199">never asks “who?”</text>
+
+    <!-- panel 3 -->
+    <rect x="504" y="120" width="186" height="130" rx="10" fill="#1e1f3a" stroke="#3b3d5c" stroke-width="1.5"/>
+    <rect x="504" y="120" width="186" height="130" rx="10" fill="none" stroke="#f0c96b" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" values="0;0.9;0.15;0;0" keyTimes="0;0.04;0.22;0.3;1" dur="8s" begin="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="520" y="146" font-size="11" letter-spacing="2" fill="#f0c96b">03</text>
+    <text x="520" y="168" font-size="13" font-weight="700" letter-spacing="1" fill="#edf3ff">PROOF THIS TURN</text>
+    <text x="520" y="194" font-size="11.5" fill="#9cb0c9">state · sha · count</text>
+    <text x="520" y="212" font-size="11.5" fill="#9cb0c9">— not memory</text>
+    <text x="520" y="230" font-size="11.5" fill="#778199">read it back</text>
+
+    <!-- panel 4 -->
+    <rect x="738" y="120" width="186" height="130" rx="10" fill="#1e1f3a" stroke="#3b3d5c" stroke-width="1.5"/>
+    <rect x="738" y="120" width="186" height="130" rx="10" fill="none" stroke="#f0c96b" stroke-width="2" opacity="0">
+      <animate attributeName="opacity" values="0;0.9;0.15;0;0" keyTimes="0;0.04;0.22;0.3;1" dur="8s" begin="4.8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="754" y="146" font-size="11" letter-spacing="2" fill="#f0c96b">04</text>
+    <text x="754" y="168" font-size="13" font-weight="700" letter-spacing="1" fill="#edf3ff">ONE-LINE REPORT</text>
+    <text x="754" y="194" font-size="11.5" fill="#9cb0c9">the link +</text>
+    <text x="754" y="212" font-size="11.5" fill="#9cb0c9">what was written</text>
+    <text x="754" y="230" font-size="11.5" fill="#778199">no essays, no logs</text>
+
+    <!-- connectors -->
+    <line x1="222" y1="185" x2="264" y2="185" stroke="#3b3d5c" stroke-width="2"/>
+    <line x1="456" y1="185" x2="498" y2="185" stroke="#3b3d5c" stroke-width="2"/>
+    <line x1="690" y1="185" x2="732" y2="185" stroke="#3b3d5c" stroke-width="2"/>
+
+    <!-- travelling pulses -->
+    <circle r="3.5" fill="#4fe3ff" filter="url(#glow)" opacity="0">
+      <animateMotion dur="8s" begin="0s" repeatCount="indefinite" path="M 224 185 L 264 185" keyPoints="0;1;1" keyTimes="0;0.10;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.08;0.11;1" dur="8s" begin="0s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.5" fill="#4fe3ff" filter="url(#glow)" opacity="0">
+      <animateMotion dur="8s" begin="2s" repeatCount="indefinite" path="M 458 185 L 498 185" keyPoints="0;1;1" keyTimes="0;0.10;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.08;0.11;1" dur="8s" begin="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.5" fill="#4fe3ff" filter="url(#glow)" opacity="0">
+      <animateMotion dur="8s" begin="4s" repeatCount="indefinite" path="M 692 185 L 732 185" keyPoints="0;1;1" keyTimes="0;0.10;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.08;0.11;1" dur="8s" begin="4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- loop back -->
+    <path d="M 831 252 C 831 322 129 322 129 252" fill="none" stroke="#5a4a8f" stroke-width="1.6" stroke-dasharray="5 7" marker-end="url(#arr)">
+      <animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+    <circle r="3.5" fill="#8f5ce6" filter="url(#glow)" opacity="0">
+      <animateMotion dur="8s" begin="6s" repeatCount="indefinite" path="M 831 252 C 831 322 129 322 129 252" keyPoints="0;1;1" keyTimes="0;0.10;1" calcMode="linear"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.08;0.11;1" dur="8s" begin="6s" repeatCount="indefinite"/>
+    </circle>
+
+    <text x="480" y="356" text-anchor="middle" font-size="12" letter-spacing="3" fill="#7c6fa8">AND IT REPEATS — EVERY EVENT, EVERY TIME</text>
+  </g>
+</svg>

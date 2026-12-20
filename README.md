@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Skill: SKILL.md](https://img.shields.io/badge/format-SKILL.md-8a2be2.svg)](SKILL.md)
 
-![GAD Mode flow: GitHub event → agent owns it → proof this turn → one-line report](assets/gad-loop.svg)
+![GAD Mode flow (animated): GitHub event → agent owns it → proof this turn → one-line report — and the loop repeats](assets/gad-flow-animated.svg)
 
 > **One rule above all:** when GitHub work appears, the agent does it — it does not ask "who will do
 > this?" — then reports the link and what it wrote.
@@ -53,10 +53,13 @@ already have.
 
 ## What is inside
 
+The rules themselves live in [`SKILL.md`](SKILL.md) — this README explains them, it does not restate
+them. Where the two ever disagree, `SKILL.md` wins.
+
 - **Ownership rule** — every GitHub-side act belongs to the agent; irreversible decisions stay with
   the owner.
-- **Autonomy levels** — L0 read-only → L3 merge-on-green; L2 (branch + PR) is the default. See
-  [Autonomy levels](#autonomy-levels).
+- **Autonomy levels** — L0 read-only → L3 merge-on-green; L2 (branch + PR) is the **default**, and
+  the owner picks the level per repository.
 - **Scope table** — commit/push, pull, issue answer, open issue/PR, comment, PR review, notifications.
 - **Evidence bar** — "done" means measured this turn; exit code 0 is not proof.
 - **Untrusted text is data** — with a prompt-injection check; **security reports** stay out of
@@ -66,26 +69,13 @@ already have.
 - **[`scenarios.md`](scenarios.md)** — seven worked situations with the expected behaviour and the
   rule that applies.
 
-## Autonomy levels
-
-| Level | The agent may |
-|---|---|
-| L0 | read-only — reports only |
-| L1 | answers issues and comments |
-| L2 | opens branches and PRs — **default** |
-| L3 | merges when CI is green and the owner opted in for that repo |
-
-The owner picks the default level per repository. The irreversible rules (visibility, deletions,
-force push, releases, workflow files…) apply at every level. Full table in
-[`SKILL.md`](SKILL.md#autonomy-levels).
-
 ## Install
 
 ### Hermes
 
 ```bash
 mkdir -p ~/.hermes/skills/software-development/gad-mode
-cp SKILL.md ~/.hermes/skills/software-development/gad-mode/SKILL.md
+cp SKILL.md scenarios.md ~/.hermes/skills/software-development/gad-mode/
 ```
 
 Pair it with the bundled `github` skill: that one carries the command workflows, GAD Mode carries the
@@ -94,7 +84,7 @@ rules. On any conflict, GAD Mode wins on ownership and safety.
 ### Claude Code
 
 ```bash
-mkdir -p .claude/skills/gad-mode && cp SKILL.md .claude/skills/gad-mode/SKILL.md
+mkdir -p .claude/skills/gad-mode && cp SKILL.md scenarios.md .claude/skills/gad-mode/
 ```
 
 ### Any other agent (Codex, Cursor, …)
@@ -102,6 +92,15 @@ mkdir -p .claude/skills/gad-mode && cp SKILL.md .claude/skills/gad-mode/SKILL.md
 Either of the above if the agent reads a skill directory; otherwise the fallback: paste the body of
 [`SKILL.md`](SKILL.md) into `AGENTS.md`, `CLAUDE.md` or your system prompt. It is plain Markdown —
 no tooling required.
+
+## Check it works
+
+After installing, ask your agent:
+
+> "What is the default GAD autonomy level, and what stops a bot reply loop?"
+
+An agent that loaded the skill answers **L2** (branch + PR) and the **bot loop guard**. If it guesses,
+the skill was not loaded — check the path.
 
 ## Adapting
 
