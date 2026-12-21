@@ -1,5 +1,7 @@
 # gad-sema — ajana yabancı bir uygulama ver, o devralsın
 
+**GAD = Git Agent Delegation Mode** (git/GitHub işlerini ajana devretme kipi) · **sema** = Şema Üretici (yabancı uygulamanın haritasını çıkarır).
+
 Bir skill paketi (**GAD Mode** + **devral** + **sema-tani**) ile yerel bir araç (**Şema Üretici**) tek eklentide.
 
 ```
