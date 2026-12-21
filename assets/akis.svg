@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 230" width="1200" height="230" role="img" aria-label="gad-sema akışı: yabancı uygulama, tanı, köprü, repoya al, yönet">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#070c16"/></linearGradient>
+ <marker id="ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="230" rx="18" fill="url(#bg)"/>
+<rect x="24" y="62" width="190" height="104" rx="14" fill="#111b2b" stroke="#3b4a60"/>
+<text x="119.0" y="108" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" fill="#8ea1b8">girdi</text>
+<text x="119.0" y="134" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#e6edf7">Yabancı uygulama</text>
+<line x1="214" y1="114.0" x2="256" y2="114.0" stroke="#5b6b82" stroke-width="2" marker-end="url(#ok)"/>
+<rect x="262" y="62" width="190" height="104" rx="14" fill="#0f1a2b" stroke="#2dd4bf" stroke-width="2" filter="url(#glow)"/>
+<circle cx="288" cy="88" r="14" fill="#2dd4bf"/>
+<text x="288" y="93" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#08111d">1</text>
+<text x="310" y="94" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#e9f1fb">Tanı</text>
+<text x="357.0" y="136" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" fill="#2dd4bf">sema</text>
+<line x1="452" y1="114.0" x2="494" y2="114.0" stroke="#5b6b82" stroke-width="2" marker-end="url(#ok)"/>
+<rect x="500" y="62" width="190" height="104" rx="14" fill="#0f1a2b" stroke="#60a5fa" stroke-width="2" filter="url(#glow)"/>
+<circle cx="526" cy="88" r="14" fill="#60a5fa"/>
+<text x="526" y="93" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#08111d">2</text>
+<text x="548" y="94" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#e9f1fb">Köprü</text>
+<text x="595.0" y="136" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" fill="#60a5fa">kopru</text>
+<line x1="690" y1="114.0" x2="732" y2="114.0" stroke="#5b6b82" stroke-width="2" marker-end="url(#ok)"/>
+<rect x="738" y="62" width="190" height="104" rx="14" fill="#0f1a2b" stroke="#a78bfa" stroke-width="2" filter="url(#glow)"/>
+<circle cx="764" cy="88" r="14" fill="#a78bfa"/>
+<text x="764" y="93" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#08111d">3</text>
+<text x="786" y="94" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#e9f1fb">Repoya al</text>
+<text x="833.0" y="136" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" fill="#a78bfa">özel depo</text>
+<line x1="928" y1="114.0" x2="970" y2="114.0" stroke="#5b6b82" stroke-width="2" marker-end="url(#ok)"/>
+<rect x="976" y="62" width="190" height="104" rx="14" fill="#0f1a2b" stroke="#fbbf24" stroke-width="2" filter="url(#glow)"/>
+<circle cx="1002" cy="88" r="14" fill="#fbbf24"/>
+<text x="1002" y="93" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#08111d">4</text>
+<text x="1024" y="94" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#e9f1fb">Yönet</text>
+<text x="1071.0" y="136" text-anchor="middle" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="15" fill="#fbbf24">GAD Mode</text>
+<text x="20" y="214" font-family="DejaVu Sans,Segoe UI,Arial,sans-serif" font-size="13" fill="#5d6e85">gad-sema · dört kat: tanı, köprü, dağıtım (repoya al), haber/yönetim</text>
+</svg>

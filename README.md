@@ -8,6 +8,8 @@ Bir skill paketi (**GAD Mode** + **devral** + **sema-tani**) ile yerel bir araç
 Yabancı uygulama → 1 Tanı (sema) → 2 Köprü (kopru) → 3 Repoya al (özel) → 4 Yönet (GAD Mode)
 ```
 
+![gad-sema akışı: yabancı uygulama → tanı → köprü → repoya al → yönet](assets/akis.svg)
+
 | Parça | Ne yapar |
 |---|---|
 | `skills/devral` | 4 aşamalı akışı yürütür: haritala, temizle, özel repoya al, GAD Mode'a devret |
